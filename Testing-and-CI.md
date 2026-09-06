@@ -49,6 +49,31 @@ The production provisioning guide remains Ubuntu 24.04. The matrix proves
 lightweight compatibility coverage, not a promise that every production role is
 supported on every version.
 
+## OpenSpec
+
+`openspec/specs/` is the versioned architecture baseline. It records the current
+required behavior for managed access, the host baseline, the edge proxy,
+application delivery, and validation.
+
+Read the relevant spec before changing a service contract. Create an OpenSpec
+change proposal before altering any of these:
+
+- network exposure, firewall ports, or SSH access;
+- secrets or persistent data;
+- public services, ACME, or Traefik routing;
+- a provisioning migration or its ordering.
+
+Install the CLI and validate all OpenSpec artifacts locally:
+
+```bash
+npm install --global @fission-ai/openspec@1.10.0
+openspec validate --all --strict
+```
+
+The pre-commit validation runs only when a file below `openspec/` changes. CI
+uses the same path condition. An OpenSpec-only change runs its validation job
+without starting the six Ubuntu matrix test jobs; a mixed change runs both.
+
 ## Heavy tests
 
 Heavy tests require macOS and Lima:
